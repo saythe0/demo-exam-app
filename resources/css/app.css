@@ -357,6 +357,177 @@ a {
     overflow-wrap: anywhere;
 }
 
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+    gap: 28px;
+    align-items: center;
+}
+
+.home-hero__content {
+    background: #fff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.home-hero__eyebrow {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.home-hero h1 {
+    margin: 10px 0;
+    font-size: 42px;
+    line-height: 1.1;
+}
+
+.home-hero p {
+    color: #475569;
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+.home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.home-slider {
+    position: relative;
+    overflow: hidden;
+    min-height: 360px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.home-slider__track {
+    height: 360px;
+    display: flex;
+    transition: transform 0.35s ease;
+}
+
+.home-slide {
+    position: relative;
+    min-width: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+    color: #fff;
+}
+
+.home-slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 35%, rgba(15, 23, 42, 0.78));
+}
+
+.home-slide span {
+    position: relative;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.home-slide--one {
+    background:
+        linear-gradient(135deg, rgba(37, 99, 235, 0.76), rgba(15, 23, 42, 0.28)),
+        url('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80') center / cover;
+}
+
+.home-slide--two {
+    background:
+        linear-gradient(135deg, rgba(22, 163, 74, 0.72), rgba(15, 23, 42, 0.3)),
+        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80') center / cover;
+}
+
+.home-slide--three {
+    background:
+        linear-gradient(135deg, rgba(220, 38, 38, 0.62), rgba(15, 23, 42, 0.34)),
+        url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80') center / cover;
+}
+
+.home-slide--four {
+    background:
+        linear-gradient(135deg, rgba(124, 58, 237, 0.68), rgba(15, 23, 42, 0.34)),
+        url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80') center / cover;
+}
+
+.home-slider__button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #1f2937;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.home-slider__button--prev {
+    left: 16px;
+}
+
+.home-slider__button--next {
+    right: 16px;
+}
+
+.home-slider__dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.home-slider__dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.58);
+}
+
+.home-slider__dots .is-active {
+    background: #fff;
+}
+
+.home-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.home-summary article {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.home-summary strong,
+.home-summary span {
+    display: block;
+}
+
+.home-summary strong {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.home-summary span {
+    color: #64748b;
+    line-height: 1.45;
+}
+
 .filter-panel {
     display: grid;
     grid-template-columns: minmax(220px, 1fr) minmax(180px, 260px) auto;
@@ -615,10 +786,30 @@ a {
     .form-grid,
     .filter-panel,
     .admin-dashboard,
+    .home-hero,
+    .home-summary,
     .filter-panel-rooms,
     .filter-panel-applications,
     .filter-panel-reviews {
         grid-template-columns: 1fr;
+    }
+
+    .home-hero__content {
+        padding: 22px;
+    }
+
+    .home-hero h1 {
+        font-size: 34px;
+    }
+
+    .home-slider,
+    .home-slider__track {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .home-hero__actions {
+        flex-direction: column;
     }
 
     .status-form {
