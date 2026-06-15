@@ -18,6 +18,11 @@
                 <span class="admin-dashboard__title">Помещения</span>
                 <span class="admin-dashboard__text">Создание, редактирование, удаление, фильтрация и сортировка помещений.</span>
             </a>
+
+            <a class="admin-dashboard__item" href="{{ route('admin.applications.index') }}">
+                <span class="admin-dashboard__title">Заявки</span>
+                <span class="admin-dashboard__text">Просмотр всех заявок, фильтрация, сортировка и изменение статусов.</span>
+            </a>
         </div>
     </section>
 @endsection

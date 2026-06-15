@@ -325,6 +325,15 @@ a {
     grid-template-columns: minmax(220px, 1fr) minmax(130px, 180px) minmax(130px, 180px) auto;
 }
 
+.filter-panel-applications {
+    grid-template-columns:
+        minmax(220px, 1fr)
+        minmax(170px, 220px)
+        minmax(170px, 240px)
+        minmax(150px, 180px)
+        auto;
+}
+
 .filter-panel .form-group {
     margin-bottom: 0;
 }
@@ -348,6 +357,10 @@ a {
     width: 100%;
     min-width: 920px;
     border-collapse: collapse;
+}
+
+.admin-table-applications {
+    min-width: 1280px;
 }
 
 .admin-table th,
@@ -380,6 +393,32 @@ a {
 
 .btn-danger {
     background: #dc2626;
+}
+
+.muted-text {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.status-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.application-actions {
+    display: grid;
+    gap: 8px;
+}
+
+.status-form select {
+    min-width: 180px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
 }
 
 .btn:disabled,
@@ -510,8 +549,18 @@ a {
     .form-grid,
     .filter-panel,
     .admin-dashboard,
-    .filter-panel-rooms {
+    .filter-panel-rooms,
+    .filter-panel-applications {
         grid-template-columns: 1fr;
+    }
+
+    .status-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .status-form select {
+        width: 100%;
     }
 
     .form-card,
