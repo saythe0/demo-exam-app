@@ -17,15 +17,23 @@
                 @csrf
 
                 <div class="form-group">
-                    <label for="rating">Оценка</label>
-                    <select id="rating" name="rating">
-                        <option value="">Выберите оценку</option>
+                    <label>Оценка</label>
+                    <div class="rating-control">
                         @for($rating = 5; $rating >= 1; $rating--)
-                            <option value="{{ $rating }}" @selected((int) old('rating') === $rating)>
-                                {{ $rating }}
-                            </option>
+                            <input
+                                class="rating-control__input"
+                                type="radio"
+                                id="rating-{{ $rating }}"
+                                name="rating"
+                                value="{{ $rating }}"
+                                @checked((int) old('rating') === $rating)
+                            >
+                            <label class="rating-control__item" for="rating-{{ $rating }}">
+                                ★
+                            </label>
                         @endfor
-                    </select>
+                    </div>
+                    <p class="rating-hint">Выберите оценку от 1 до 5</p>
                     @error('rating') <span class="error">{{ $message }}</span> @enderror
                 </div>
 

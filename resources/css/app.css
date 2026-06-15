@@ -286,6 +286,56 @@ a {
     margin: 8px 0;
 }
 
+.rating-control {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.rating-control__input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rating-control__item {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #cbd5e1;
+    font-size: 36px;
+    line-height: 1;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.rating-control__item:hover,
+.rating-control__item:hover ~ .rating-control__item,
+.rating-control__input:checked ~ .rating-control__item {
+    color: #f59e0b;
+}
+
+.rating-control__input:focus-visible + .rating-control__item {
+    outline: 3px solid rgba(245, 158, 11, 0.35);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.rating-control__item:hover {
+    transform: translateY(-1px);
+}
+
+.rating-hint {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
 @media (max-width: 600px) {
     .header__inner {
         flex-direction: column;
@@ -324,5 +374,11 @@ a {
     .auth__card,
     .card {
         padding: 18px;
+    }
+
+    .rating-control__item {
+        width: 40px;
+        height: 40px;
+        font-size: 32px;
     }
 }
