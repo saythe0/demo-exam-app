@@ -12,6 +12,9 @@
 
             @auth
                 <a href="{{ route('cabinet') }}">Личный кабинет</a>
+                @if(auth()->user()->role === \App\Enums\UserRoleEnum::Admin)
+                    <a href="{{ route('admin.users.index') }}">Админ-панель</a>
+                @endif
                 <a href="{{ route('applications.index') }}">Мои заявки</a>
                 <a href="{{ route('applications.create') }}">Создать заявку</a>
 

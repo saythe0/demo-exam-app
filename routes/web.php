@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
@@ -31,4 +32,12 @@ Route::middleware('auth')->group(function () {
         Route::get('{application}/review', [ApplicationController::class, 'reviewCreate'])->name('review');
         Route::post('{application}/review', [ApplicationController::class, 'reviewStore'])->name('review.store');
     });
+
+    Route::middleware('admin')
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::redirect('', '/admin/users')->name('dashboard');
+            Route::resource('users', AdminUserController::class)->except('show');
+        });
 });

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\UserRoleEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
@@ -32,6 +33,10 @@ class LoginController extends Controller
         }
 
         $request->session()->regenerate();
+
+        if (Auth::user()->role === UserRoleEnum::Admin) {
+            return redirect()->intended(route('admin.users.index'));
+        }
 
         return redirect()->intended(route('cabinet'));
     }

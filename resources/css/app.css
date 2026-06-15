@@ -204,6 +204,29 @@ a {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
+.form-card-wide {
+    max-width: 840px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field-hint {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
 .page-heading {
     display: flex;
     justify-content: space-between;
@@ -286,6 +309,81 @@ a {
     margin: 8px 0;
 }
 
+.filter-panel {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(180px, 260px) auto;
+    gap: 16px;
+    align-items: end;
+    background: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    margin-bottom: 18px;
+}
+
+.filter-panel .form-group {
+    margin-bottom: 0;
+}
+
+.filter-panel__actions,
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 920px;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.admin-table th {
+    color: #475569;
+    font-size: 14px;
+    background: #f8fafc;
+}
+
+.admin-table th a {
+    color: #1d4ed8;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.btn-small {
+    width: auto;
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+.btn-danger {
+    background: #dc2626;
+}
+
+.btn:disabled,
+.btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
 .rating-control {
     display: inline-flex;
     flex-direction: row-reverse;
@@ -354,7 +452,9 @@ a {
 
     .page-heading,
     .application-card__header,
-    .actions {
+    .actions,
+    .form-actions,
+    .filter-panel__actions {
         flex-direction: column;
         align-items: stretch;
     }
@@ -366,6 +466,11 @@ a {
     }
 
     .application-card__data {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid,
+    .filter-panel {
         grid-template-columns: 1fr;
     }
 
