@@ -214,6 +214,10 @@ a {
     gap: 16px;
 }
 
+.form-group-wide {
+    grid-column: 1 / -1;
+}
+
 .field-hint {
     display: block;
     margin-top: 6px;
@@ -334,6 +338,10 @@ a {
         auto;
 }
 
+.filter-panel-reviews {
+    grid-template-columns: minmax(220px, 1fr) minmax(180px, 260px) minmax(120px, 160px) auto;
+}
+
 .filter-panel .form-group {
     margin-bottom: 0;
 }
@@ -361,6 +369,15 @@ a {
 
 .admin-table-applications {
     min-width: 1280px;
+}
+
+.admin-table-reviews {
+    min-width: 1120px;
+}
+
+.review-text-cell {
+    max-width: 340px;
+    white-space: normal;
 }
 
 .admin-table th,
@@ -550,7 +567,8 @@ a {
     .filter-panel,
     .admin-dashboard,
     .filter-panel-rooms,
-    .filter-panel-applications {
+    .filter-panel-applications,
+    .filter-panel-reviews {
         grid-template-columns: 1fr;
     }
 

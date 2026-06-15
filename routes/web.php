@@ -3,6 +3,7 @@
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Admin\ApplicationController as AdminApplicationController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\RoomController as AdminRoomController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
@@ -44,6 +45,7 @@ Route::middleware('auth')->group(function () {
             Route::patch('applications/{application}/status', [AdminApplicationController::class, 'updateStatus'])
                 ->name('applications.status');
             Route::resource('applications', AdminApplicationController::class)->except('show');
+            Route::resource('reviews', AdminReviewController::class)->except('show');
             Route::resource('rooms', AdminRoomController::class)->except('show');
             Route::resource('users', AdminUserController::class)->except('show');
         });

@@ -23,6 +23,11 @@
                 <span class="admin-dashboard__title">Заявки</span>
                 <span class="admin-dashboard__text">Просмотр всех заявок, фильтрация, сортировка и изменение статусов.</span>
             </a>
+
+            <a class="admin-dashboard__item" href="{{ route('admin.reviews.index') }}">
+                <span class="admin-dashboard__title">Отзывы</span>
+                <span class="admin-dashboard__text">Создание, редактирование, удаление, фильтрация и сортировка отзывов.</span>
+            </a>
         </div>
     </section>
 @endsection
