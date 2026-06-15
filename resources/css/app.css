@@ -313,6 +313,50 @@ a {
     margin: 8px 0;
 }
 
+.profile-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.profile-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.profile-card__header h2 {
+    margin: 4px 0 0;
+    font-size: 24px;
+}
+
+.profile-card__eyebrow {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.profile-data {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.profile-data dt {
+    margin-bottom: 4px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.profile-data dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
 .filter-panel {
     display: grid;
     grid-template-columns: minmax(220px, 1fr) minmax(180px, 260px) auto;
@@ -546,6 +590,7 @@ a {
 
     .page-heading,
     .application-card__header,
+    .profile-card__header,
     .actions,
     .form-actions,
     .filter-panel__actions {
@@ -560,6 +605,10 @@ a {
     }
 
     .application-card__data {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-data {
         grid-template-columns: 1fr;
     }
 
@@ -583,6 +632,7 @@ a {
 
     .form-card,
     .application-card,
+    .profile-card,
     .auth__card,
     .card {
         padding: 18px;
