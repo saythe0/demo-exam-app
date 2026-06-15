@@ -9,3 +9,9 @@
         {{ session('error') }}
     </div>
 @endif
+
+@if($errors->any())
+    <div class="alert alert-error">
+        Проверьте правильность заполнения формы.
+    </div>
+@endif

@@ -29,6 +29,7 @@ class LoginController extends Controller
                 ->withErrors([
                     'login' => 'Неверный логин или пароль.',
                 ])
+                ->with('error', 'Неверный логин или пароль.')
                 ->onlyInput('login');
         }
 
@@ -48,6 +49,8 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()
+            ->route('login')
+            ->with('success', 'Вы успешно вышли из системы.');
     }
 }
