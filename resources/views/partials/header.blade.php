@@ -12,6 +12,8 @@
 
             @auth
                 <a href="{{ route('cabinet') }}">Личный кабинет</a>
+                <a href="{{ route('applications.index') }}">Мои заявки</a>
+                <a href="{{ route('applications.create') }}">Создать заявку</a>
 
                 <form method="POST" action="{{ route('logout') }}" class="logout-form">
                     @csrf

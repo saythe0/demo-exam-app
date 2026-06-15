@@ -11,5 +11,10 @@
             <p><strong>Логин:</strong> {{ auth()->user()->login }}</p>
             <p><strong>E-mail:</strong> {{ auth()->user()->email }}</p>
         </div>
+
+        <div class="actions">
+            <a class="btn btn-link" href="{{ route('applications.create') }}">Создать заявку</a>
+            <a class="btn btn-secondary" href="{{ route('applications.index') }}">Мои заявки</a>
+        </div>
     </section>
 @endsection

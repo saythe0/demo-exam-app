@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
@@ -22,4 +23,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/cabinet', function () {
         return view('cabinet');
     })->name('cabinet');
+
+    Route::name('applications.')->prefix('applications')->group(function () {
+        Route::get('', [ApplicationController::class, 'index'])->name('index');
+        Route::get('create', [ApplicationController::class, 'create'])->name('create');
+        Route::post('', [ApplicationController::class, 'store'])->name('store');
+        Route::get('{application}/review', [ApplicationController::class, 'reviewCreate'])->name('review');
+        Route::post('{application}/review', [ApplicationController::class, 'reviewStore'])->name('review.store');
+    });
 });
