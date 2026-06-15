@@ -35,7 +35,7 @@ class LoginController extends Controller
         $request->session()->regenerate();
 
         if (Auth::user()->role === UserRoleEnum::Admin) {
-            return redirect()->intended(route('admin.users.index'));
+            return redirect()->intended(route('admin.dashboard'));
         }
 
         return redirect()->intended(route('cabinet'));

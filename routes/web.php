@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\RoomController as AdminRoomController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -37,7 +39,8 @@ Route::middleware('auth')->group(function () {
         ->prefix('admin')
         ->name('admin.')
         ->group(function () {
-            Route::redirect('', '/admin/users')->name('dashboard');
+            Route::get('', AdminDashboardController::class)->name('dashboard');
+            Route::resource('rooms', AdminRoomController::class)->except('show');
             Route::resource('users', AdminUserController::class)->except('show');
         });
 });

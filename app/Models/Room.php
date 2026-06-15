@@ -12,6 +12,13 @@ class Room extends Model
         'price',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'price' => 'decimal:2',
+        ];
+    }
+
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
