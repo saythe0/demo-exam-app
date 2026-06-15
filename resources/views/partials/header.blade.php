@@ -1,6 +1,6 @@
 <header class="header">
     <div class="container header__inner">
-        <a href="{{ route('cabinet') }}" class="logo">
+        <a href="{{ url('/') }}" class="logo">
             Конференции РФ
         </a>
 
